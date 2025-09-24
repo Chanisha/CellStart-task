@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CellStart - ChronoNAD+ | Unlock Your Cellular Potential</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cabin:wght@600;700&family=Poppins:wght@600;700&family=Source+Sans+Pro:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --header-color: #002f5c;
+        --body-color: #0057a6;
+        --white: #ffffff;
+        --light-blue: #e6f2ff;
+        --gradient-start: #002f5c;
+        --gradient-end: #0057a6;
+        --accent: #00c4ff;
+      }
+
+      body {
+        font-family: "Source Sans Pro", sans-serif;
+        line-height: 1.6;
+        color: var(--body-color);
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .header {
+        background: linear-gradient(
+          135deg,
+          var(--gradient-start) 0%,
+          var(--gradient-end) 100%
+        );
+        padding: 1rem 0;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 20px rgba(0, 47, 92, 0.1);
+      }
+
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+      }
+
+      .logo-img {
+        height: 40px;
+        width: auto;
+        transition: transform 0.3s ease;
+      }
+
+      .logo-img:hover {
+        transform: scale(1.05);
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      .nav-links a {
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .hero {
+        background: linear-gradient(
+          135deg,
+          var(--gradient-start) 0%,
+          var(--gradient-end) 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="grad" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="150" fill="url(%23grad)"/><circle cx="800" cy="300" r="200" fill="url(%23grad)"/><circle cx="400" cy="700" r="180" fill="url(%23grad)"/></svg>')
+          no-repeat center;
+        background-size: cover;
+        animation: float 20s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(5deg);
+        }
+      }
+
+      .hero-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero-text h1 {
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        font-size: 3.5rem;
+        color: var(--white);
+        margin-bottom: 1rem;
+        line-height: 1.2;
+        animation: slideInLeft 1s ease-out;
+      }
+
+      .hero-text p {
+        font-size: 1.3rem;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 2rem;
+        animation: slideInLeft 1s ease-out 0.2s both;
+      }
+
+      .cta-button {
+        display: inline-block;
+        background: linear-gradient(45deg, var(--accent), #00a8e6);
+        color: var(--white);
+        padding: 1rem 2.5rem;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 30px rgba(0, 196, 255, 0.3);
+        animation: slideInLeft 1s ease-out 0.4s both;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 40px rgba(0, 196, 255, 0.4);
+      }
+
+      .hero-visual {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        animation: slideInRight 1s ease-out;
+      }
+
+      .product-visual {
+        width: 300px;
+        height: 400px;
+        background: linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.1),
+          rgba(255, 255, 255, 0.2)
+        );
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      }
+
+      .product-visual h3 {
+        font-family: "Cabin", sans-serif;
+        font-weight: 600;
+        color: var(--white);
+        font-size: 2rem;
+        margin-bottom: 1rem;
+      }
+
+      .product-visual p {
+        color: rgba(255, 255, 255, 0.8);
+        text-align: center;
+        padding: 0 1rem;
+      }
+
+      .product-image-container {
+        width: 100%;
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .product-image {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
+        transition: transform 0.3s ease;
+      }
+
+      .product-image:hover {
+        transform: scale(1.05);
+      }
+
+      /* NAD+ Advantage Section */
+      .nad-advantage {
+        padding: 8rem 0;
+        background: var(--light-blue);
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+
+      .section-header h2 {
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        font-size: 2.8rem;
+        color: var(--header-color);
+        margin-bottom: 1rem;
+      }
+
+      .section-header p {
+        font-size: 1.2rem;
+        color: var(--body-color);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .advantage-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .advantage-chart {
+        background: var(--white);
+        padding: 3rem;
+        border-radius: 20px;
+        box-shadow: 0 15px 50px rgba(0, 47, 92, 0.1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .advantage-chart::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(
+          90deg,
+          var(--gradient-start),
+          var(--accent)
+        );
+      }
+
+      .chart-title {
+        font-family: "Cabin", sans-serif;
+        font-weight: 600;
+        font-size: 1.8rem;
+        color: var(--header-color);
+        margin-bottom: 2rem;
+        text-align: center;
+      }
+
+      .chart-gif-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding: 1rem;
+      }
+
+      .chart-gif {
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(0, 47, 92, 0.1);
+        transition: transform 0.3s ease;
+      }
+
+      .chart-gif:hover {
+        transform: scale(1.02);
+      }
+
+      .advantage-text h3 {
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        font-size: 2.2rem;
+        color: var(--header-color);
+        margin-bottom: 1.5rem;
+      }
+
+      .advantage-features {
+        list-style: none;
+        margin: 2rem 0;
+      }
+
+      .advantage-features li {
+        padding: 0.8rem 0;
+        position: relative;
+        padding-left: 2rem;
+        font-size: 1.1rem;
+        color: var(--body-color);
+      }
+
+      .advantage-features li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+
+      .source-citation {
+        font-size: 0.9rem;
+        color: #666;
+        font-style: italic;
+        margin-top: 1rem;
+      }
+
+      .how-it-works {
+        padding: 8rem 0;
+        background: var(--white);
+      }
+
+      .works-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 3rem;
+        margin-top: 4rem;
+      }
+
+      .work-card {
+        background: linear-gradient(
+          135deg,
+          var(--light-blue) 0%,
+          rgba(255, 255, 255, 0.9) 100%
+        );
+        padding: 3rem 2rem;
+        border-radius: 20px;
+        text-align: center;
+        border: 1px solid rgba(0, 87, 166, 0.1);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .work-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(0, 196, 255, 0.1),
+          transparent
+        );
+        transition: left 0.5s ease;
+      }
+
+      .work-card:hover::before {
+        left: 100%;
+      }
+
+      .work-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 60px rgba(0, 47, 92, 0.15);
+      }
+
+      .work-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2rem;
+        padding: 10px;
+      }
+
+      .work-icon-img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .work-card h3 {
+        font-family: "Cabin", sans-serif;
+        font-weight: 600;
+        font-size: 1.5rem;
+        color: var(--header-color);
+        margin-bottom: 1rem;
+      }
+
+      .work-card p {
+        color: var(--body-color);
+        line-height: 1.6;
+      }
+
+      .footer {
+        background: var(--header-color);
+        color: var(--white);
+        padding: 3rem 0;
+        text-align: center;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .footer h4 {
+        font-family: "Cabin", sans-serif;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .footer-cta {
+        background: var(--accent);
+        color: var(--white);
+        padding: 1rem 2rem;
+        text-decoration: none;
+        border-radius: 30px;
+        display: inline-block;
+        margin: 1rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .footer-cta:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 25px rgba(0, 196, 255, 0.3);
+      }
+
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @media (min-width: 1400px) {
+        .container {
+          max-width: 1400px;
+        }
+
+        .hero-text h1 {
+          font-size: 4rem;
+        }
+
+        .section-header h2 {
+          font-size: 3.2rem;
+        }
+      }
+
+      @media (max-width: 1200px) {
+        .container {
+          max-width: 1000px;
+        }
+
+        .hero-text h1 {
+          font-size: 3rem;
+        }
+
+        .advantage-content {
+          gap: 3rem;
+        }
+
+        .works-grid {
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+      }
+
+      @media (max-width: 992px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hero {
+          padding: 6rem 0 4rem;
+        }
+
+        .hero-content {
+          grid-template-columns: 1fr;
+          text-align: center;
+          gap: 3rem;
+        }
+
+        .hero-text h1 {
+          font-size: 2.8rem;
+        }
+
+        .advantage-content {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+
+        .nad-advantage,
+        .how-it-works {
+          padding: 6rem 0;
+        }
+
+        .section-header h2 {
+          font-size: 2.4rem;
+        }
+
+        .works-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 2rem;
+        }
+
+        .footer-content {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .header {
+          padding: 0.8rem 0;
+        }
+
+        .logo-img {
+          height: 35px;
+        }
+
+        .hero {
+          min-height: 90vh;
+          padding: 5rem 0 3rem;
+        }
+
+        .hero-content {
+          gap: 2.5rem;
+        }
+
+        .hero-text h1 {
+          font-size: 2.4rem;
+          margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+          font-size: 1.15rem;
+          margin-bottom: 2.5rem;
+        }
+
+        .cta-button {
+          padding: 1rem 2rem;
+          font-size: 1rem;
+        }
+
+        .product-visual {
+          width: 280px;
+          height: 360px;
+        }
+
+        .product-image-container {
+          height: 160px;
+          margin-bottom: 1rem;
+        }
+
+        .product-visual h3 {
+          font-size: 1.8rem;
+        }
+
+        .nad-advantage,
+        .how-it-works {
+          padding: 5rem 0;
+        }
+
+        .section-header {
+          margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+          font-size: 2.2rem;
+        }
+
+        .section-header p {
+          font-size: 1.1rem;
+        }
+
+        .advantage-chart {
+          padding: 2.5rem 2rem;
+        }
+
+        .chart-title {
+          font-size: 1.5rem;
+        }
+
+        .chart-gif-container {
+          padding: 0.5rem;
+        }
+
+        .chart-gif {
+          max-width: 90%;
+        }
+
+        .advantage-text h3 {
+          font-size: 2rem;
+        }
+
+        .advantage-features li {
+          font-size: 1rem;
+        }
+
+        .works-grid {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+
+        .work-card {
+          padding: 2.5rem 1.5rem;
+        }
+
+        .work-icon {
+          width: 70px;
+          height: 70px;
+          padding: 12px;
+        }
+
+        .footer-content {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+
+        .container {
+          padding: 0 20px;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .logo-img {
+          height: 30px;
+        }
+
+        .hero {
+          min-height: 85vh;
+          padding: 4rem 0 2rem;
+        }
+
+        .hero-text h1 {
+          font-size: 2rem;
+          line-height: 1.1;
+        }
+
+        .hero-text p {
+          font-size: 1rem;
+          margin-bottom: 2rem;
+        }
+
+        .cta-button {
+          padding: 0.9rem 1.8rem;
+          font-size: 0.95rem;
+        }
+
+        .product-visual {
+          width: 260px;
+          height: 340px;
+        }
+
+        .product-image-container {
+          height: 140px;
+          margin-bottom: 0.8rem;
+        }
+
+        .product-visual h3 {
+          font-size: 1.6rem;
+        }
+
+        .product-visual p {
+          font-size: 0.9rem;
+        }
+
+        .nad-advantage,
+        .how-it-works {
+          padding: 4rem 0;
+        }
+
+        .section-header h2 {
+          font-size: 1.9rem;
+        }
+
+        .section-header p {
+          font-size: 1rem;
+        }
+
+        .advantage-chart {
+          padding: 2rem 1.5rem;
+        }
+
+        .chart-title {
+          font-size: 1.3rem;
+          margin-bottom: 1.5rem;
+        }
+
+        .chart-gif-container {
+          padding: 0.25rem;
+        }
+
+        .chart-gif {
+          max-width: 85%;
+        }
+
+        .advantage-text h3 {
+          font-size: 1.7rem;
+        }
+
+        .advantage-text p {
+          font-size: 0.95rem;
+        }
+
+        .advantage-features {
+          margin: 1.5rem 0;
+        }
+
+        .advantage-features li {
+          font-size: 0.95rem;
+          padding: 0.6rem 0;
+        }
+
+        .work-card {
+          padding: 2rem 1.5rem;
+        }
+
+        .work-card h3 {
+          font-size: 1.3rem;
+        }
+
+        .work-card p {
+          font-size: 0.95rem;
+        }
+
+        .work-icon {
+          width: 60px;
+          height: 60px;
+          padding: 10px;
+          margin-bottom: 1.5rem;
+        }
+
+        .footer {
+          padding: 2.5rem 0;
+        }
+
+        .footer-cta {
+          padding: 0.8rem 1.5rem;
+          font-size: 0.95rem;
+          margin: 0.5rem;
+        }
+
+        .container {
+          padding: 0 15px;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .logo-img {
+          height: 28px;
+        }
+
+        .hero-text h1 {
+          font-size: 1.8rem;
+        }
+
+        .product-visual {
+          width: 240px;
+          height: 320px;
+        }
+
+        .product-image-container {
+          height: 120px;
+          margin-bottom: 0.6rem;
+        }
+
+        .section-header h2 {
+          font-size: 1.7rem;
+        }
+
+        .advantage-chart {
+          padding: 1.5rem 1rem;
+        }
+
+        .chart-title {
+          font-size: 1.2rem;
+        }
+
+        .chart-gif-container {
+          padding: 0.1rem;
+        }
+
+        .chart-gif {
+          max-width: 80%;
+        }
+
+        .advantage-text h3 {
+          font-size: 1.5rem;
+        }
+
+        .work-card {
+          padding: 1.5rem 1rem;
+        }
+
+        .work-icon {
+          width: 55px;
+          height: 55px;
+          padding: 8px;
+        }
+
+        .container {
+          padding: 0 10px;
+        }
+      }
+
+      @media (max-height: 600px) and (orientation: landscape) {
+        .hero {
+          min-height: 100vh;
+          padding: 3rem 0 2rem;
+        }
+
+        .hero-content {
+          gap: 2rem;
+        }
+
+        .scroll-indicator {
+          bottom: 1rem;
+        }
+      }
+
+      @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+        .product-visual {
+          box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+        }
+
+        .work-card {
+          box-shadow: 0 10px 35px rgba(0, 47, 92, 0.12);
+        }
+      }
+      @media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+        .hero-content {
+          grid-template-columns: 1fr 1fr;
+          text-align: left;
+        }
+
+        .works-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      @media (hover: none) and (pointer: coarse) {
+        .cta-button,
+        .footer-cta {
+          min-height: 48px;
+          min-width: 48px;
+        }
+
+        .work-card:hover {
+          transform: none;
+        }
+
+        .nav-links a:hover {
+          transform: none;
+        }
+      }
+
+      .scroll-indicator {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        color: var(--white);
+        animation: bounce 2s infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        40% {
+          transform: translateX(-50%) translateY(-10px);
+        }
+        60% {
+          transform: translateX(-50%) translateY(-5px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <nav class="nav container">
+        <a href="#" class="logo">
+          <img src="logo.svg" alt="CellStart" class="logo-img" />
+        </a>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#science">Science</a></li>
+          <li><a href="#benefits">Benefits</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1>Unlock Your Potential</h1>
+            <p>
+              The key to a more vibrant you lies in your cells. ChronoNAD+ is
+              designed to restore your cellular energy and vitality as we age.
+            </p>
+            <a href="#" class="cta-button">Fuel My Cells</a>
+          </div>
+          <div class="hero-visual">
+            <div class="product-visual">
+              <div class="product-image-container">
+                <img
+                  src="product.svg"
+                  alt="ChronoNAD+ Product"
+                  class="product-image"
+                />
+              </div>
+              <h3>ChronoNAD+</h3>
+              <p>
+                Dietary supplement taken once a day to restore NAD+ levels and
+                help you feel more vibrant and energized.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-indicator">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M12 5v14M19 12l-7 7-7-7" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="science" class="nad-advantage">
+      <div class="container">
+        <div class="section-header">
+          <h2>The 1.7x Advantage</h2>
+          <p>
+            Research shows that combining NAD+ with Resveratrol can boost NAD+
+            levels in our body up to 1.7x higher than using NAD+ alone.
+          </p>
+        </div>
+        <div class="advantage-content">
+          <div class="advantage-chart">
+            <div class="chart-gif-container">
+              <img
+                src="graph.gif"
+                alt="NAD+ Increase Chart"
+                class="chart-gif"
+              />
+            </div>
+          </div>
+          <div class="advantage-text">
+            <h3>Why Is NAD+ Your Cellular Fuel?</h3>
+            <p>
+              As we age, our NAD+ levels decline, impacting our cellular health
+              and energy. Our scientifically formulated supplement combines NAD+
+              with Resveratrol for maximum effectiveness.
+            </p>
+            <ul class="advantage-features">
+              <li>Activates "Longevity" Genes</li>
+              <li>Boosts NAD+'s Function</li>
+              <li>Enhanced Cellular Health & Defense</li>
+              <li>Clinically backed formula</li>
+              <li>Premium quality ingredients</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="benefits" class="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <h2>Why Is NAD+ Your Cellular Fuel?</h2>
+          <p>
+            Discover the science behind our powerful combination of NAD+ and
+            Resveratrol for optimal cellular health.
+          </p>
+        </div>
+        <div class="works-grid">
+          <div class="work-card">
+            <div class="work-icon">
+              <img
+                src="energy.svg"
+                alt="Cellular Energy"
+                class="work-icon-img"
+              />
+            </div>
+            <h3>Cellular Energy</h3>
+            <p>
+              NAD+ serves as a crucial coenzyme in cellular energy production,
+              helping your mitochondria function at peak performance.
+            </p>
+          </div>
+          <div class="work-card">
+            <div class="work-icon">
+              <img
+                src="dna.svg"
+                alt="Longevity Activation"
+                class="work-icon-img"
+              />
+            </div>
+            <h3>Longevity Activation</h3>
+            <p>
+              Resveratrol activates longevity genes and sirtuins, working
+              synergistically with NAD+ to promote healthy aging.
+            </p>
+          </div>
+          <div class="work-card">
+            <div class="work-icon">
+              <img
+                src="protector.svg"
+                alt="Cellular Defense"
+                class="work-icon-img"
+              />
+            </div>
+            <h3>Cellular Defense</h3>
+            <p>
+              Together, they enhance your cells' natural defense mechanisms
+              against oxidative stress and age-related decline.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact" class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div>
+            <h4>Ready to Transform Your Health?</h4>
+            <p>
+              Join thousands who have already discovered the power of cellular
+              restoration.
+            </p>
+          </div>
+          <div>
+            <h4>Get Started Today</h4>
+            <a href="#" class="footer-cta">Shop Now</a>
+            <a href="#" class="footer-cta">Learn More</a>
+          </div>
+          <div>
+            <h4>CellStart</h4>
+            <p>
+              Empowering you to unlock your cellular potential with
+              scientifically-backed supplements.
+            </p>
+          </div>
+        </div>
+        <p>&copy; 2025 CellStart. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      window.addEventListener("scroll", () => {
+        const header = document.querySelector(".header");
+        if (window.scrollY > 100) {
+          header.style.backgroundColor = "rgba(0, 47, 92, 0.95)";
+        } else {
+          header.style.backgroundColor = "transparent";
+        }
+      });
+
+      const cardObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.style.opacity = "1";
+              entry.target.style.transform = "translateY(0)";
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
+      );
+
+      document.querySelectorAll(".work-card").forEach((card) => {
+        card.style.opacity = "0";
+        card.style.transform = "translateY(20px)";
+        card.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+        cardObserver.observe(card);
+      });
+    </script>
+  </body>
+</html>
